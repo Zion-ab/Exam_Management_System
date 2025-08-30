@@ -1,0 +1,60 @@
+<odoo>
+    <!-- Parent menu -->
+    <menuitem id="menu_hr_config"
+              name="Job Role and Grade"
+              parent="menu_root"
+              sequence = "30"
+              groups="Exam_Management.group_exam_hr_admin"/>
+
+    <!-- Action for Job Grade -->
+    <record id="action_job_grade" model="ir.actions.act_window">
+        <field name="name">Job Grades</field>
+        <field name="res_model">job.grade</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Tree view -->
+    <record id="view_job_grade_tree" model="ir.ui.view">
+        <field name="name">job.grade.tree</field>
+        <field name="model">job.grade</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="code"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Menu for Job Grade (AFTER action is defined) -->
+    <menuitem id="menu_job_grade"
+              name="Job Grades"
+              parent="menu_hr_config"
+              action="action_job_grade"
+              sequence = "40"/>
+        <!-- Action for Job Role -->
+    <record id="action_job_role" model="ir.actions.act_window">
+        <field name="name">Job Roles</field>
+        <field name="res_model">job.role</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Tree view for Job Role -->
+    <record id="view_job_role_tree" model="ir.ui.view">
+        <field name="name">job.role.tree</field>
+        <field name="model">job.role</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="code"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Menu for Job Role -->
+    <menuitem id="menu_job_role"
+              name="Job Roles"
+              parent="menu_hr_config"
+              action="action_job_role"
+              sequence="50"
+              groups="Exam_Management.group_exam_hr_admin"/>
+</odoo>

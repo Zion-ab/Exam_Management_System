@@ -1,38 +1,100 @@
 <odoo>
-    <record id="view_exam_question_tree" model="ir.ui.view">
-        <field name="name">exam.question.tree</field>
-        <field name="model">exam.question</field>
-        <field name="arch" type="xml">
-            <tree>
-                <field name="name"/>
-                <field name="question_type"/>
-                <field name="options"/>
-                <field name="correct_answer"/>
-            </tree>
-        </field>
-    </record>
+    <data>
+        <!-- Tree View -->
+        <record id="view_exam_question_tree" model="ir.ui.view">
+            <field name="name">exam.question.tree</field>
+            <field name="model">exam.question</field>
+            <field name="arch" type="xml">
+                <tree string="Question Bank">
+                    <field name="name" string="Question Text"/>
+                    <field name="question_type" string="Question Type"/>
+                    <field name="option_a" string="Option A" optional="hide"/>
+                    <field name="option_b" string="Option B" optional="hide"/>
+                    <field name="option_c" string="Option C" optional="hide"/>
+                    <field name="option_d" string="Option D" optional="hide"/>
+                    <field name="correct_answer" string="Correct Answer"/>
+                    <field name="exam_type"/>
+                    <field name="grade" optional="hide"/>
+                    <field name="position" optional="hide"/>
+                </tree>
+            </field>
+        </record>
 
-    <record id="view_exam_question_form" model="ir.ui.view">
-        <field name="name">exam.question.form</field>
-        <field name="model">exam.question</field>
-        <field name="arch" type="xml">
-            <form>
-                <sheet>
-                    <group>
-                        <field name="name"/>
-                        <field name="question_type"/>
-                        <field name="options"/>
-                         <field name="correct_answer"/>
-                        <field name="exam_ids"/>
-                    </group>
-                </sheet>
-            </form>
-        </field>
-    </record>
+        <!-- Form View -->
+        <record id="view_exam_question_form" model="ir.ui.view">
+            <field name="name">exam.question.form</field>
+            <field name="model">exam.question</field>
+            <field name="arch" type="xml">
+                <form string="Question">
+                    <sheet>
+                        <group>
+                            <field name="exam_type" required="1"/>
+                           <field name="grade"/>
+                            <field name="position"/>
+                            <field name="name" string="Question Text" required="1"/>
+                            <field name="question_type" string="Question Type" required="1"/>
+                            <!-- Correct Answer -->
+                            <field name="correct_answer" string="Correct Answer"
+                                   invisible="question_type!='multiple_choice'"/>
+                            <!-- True/False Answer -->
+                            <field name="true_false_answer" string="True/False Answer"
+                                   invisible="question_type!='true_false'"/>
+                            <field name="exam_ids" widget="many2many_tags" options="{'no_create': True}"
+                                   string="Used In Exams"/>
+                        </group>
 
-    <record id="action_exam_question_bank" model="ir.actions.act_window">
-        <field name="name">Question Bank</field>
-        <field name="res_model">exam.question</field>
-        <field name="view_mode">tree,form</field>
-    </record>
+                        <!-- Multiple Choice Options -->
+                        <group string="Multiple Choice Options"
+                               invisible="question_type!='multiple_choice'">
+                            <field name="option_a" string="Option A"/>
+                            <field name="option_b" string="Option B"/>
+                            <field name="option_c" string="Option C"/>
+                            <field name="option_d" string="Option D"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Action for Question Bank -->
+        <record id="action_exam_question_bank" model="ir.actions.act_window">
+            <field name="name">Question Bank</field>
+            <field name="res_model">exam.question</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">Manage your exam questions here.</p>
+            </field>
+        </record>
+
+        <!-- Add a server action to call remove_duplicate_questions from the tree view -->
+        <record id="action_remove_duplicate_questions" model="ir.actions.server">
+            <field name="name">Remove Duplicate Questions</field>
+            <field name="model_id" ref="model_exam_question"/>
+            <field name="binding_model_id" ref="model_exam_question"/>
+            <field name="state">code</field>
+            <field name="code">
+                action = env['exam.question'].remove_duplicate_questions()
+            </field>
+        </record>
+
+        <!-- Add it as an option in the tree view toolbar -->
+        <record id="exam_question_tree_action_button" model="ir.ui.view">
+            <field name="name">exam.question.tree.button</field>
+            <field name="model">exam.question</field>
+            <field name="inherit_id" ref="view_exam_question_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="/tree" position="inside">
+                    <header>
+                        <button name="remove_duplicate_questions"
+                                type="object"
+                                string="Remove Duplicates"
+                                class="btn btn-danger"
+                                confirm="Are you sure you want to delete all duplicate questions?"/>
+                    </header>
+                </xpath>
+            </field>
+        </record>
+
+
+    </data>
 </odoo>

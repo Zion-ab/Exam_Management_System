@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<odoo>
-    <data>
 
+<odoo>
+
+    <data>
         <!-- Tree View -->
         <record id="view_exam_tree" model="ir.ui.view">
             <field name="name">exam.management.tree</field>
@@ -12,6 +13,9 @@
                     <field name="exam_type"/>
                     <field name="department_id"/>
                     <field name="scheduled_datetime"/>
+                    <field name="duration_minutes"/>
+                    <field name="total_questions"/>
+                    <field name="status"/>
                 </tree>
             </field>
         </record>
@@ -23,38 +27,63 @@
             <field name="arch" type="xml">
                 <form string="Exam">
                     <sheet>
-
                         <!-- Exam Info -->
                         <group string="Exam Details">
-                            <field name="name"/>
-                            <field name="exam_type"/>
-                            <field name="job_grade"/>
-                            <field name="job_role"/>
+                            <field name="name" required="1"/>
+                            <field name="exam_type" required="1"/>
+                            <field name="grade"/>
+                            <field name="position"/>
                             <field name="department_id"/>
+                            <field name="total_questions" readonly="1"/>
                         </group>
 
                         <!-- Schedule and Admin -->
                         <group string="Schedule &amp; Responsibility">
-                            <field name="scheduled_datetime"/>
+                            <field name="scheduled_datetime" required="1"/>
                             <field name="duration_minutes"/>
                             <field name="responsible_hr"/>
                             <field name="is_mandatory"/>
-                            <field name="active"/>
+                            <field name="status"/>
                             <field name="remarks"/>
+                            <field name="examiner_ids" widget="many2many_tags"/>
+                            <field name="start_time"/>
+                            <field name="end_time"/>
+                        </group>
+                        <group string="Question Distribution">
+                            <field name="multiple_choice_count"/>
+                            <field name="true_false_count"/>
+                            <field name="essay_count"/>
                         </group>
 
-                        <!-- Exam Setup -->
+                        <!-- Automatically Select Questions -->
+                        <group string="Automatically Select Questions">
+                            <field name="auto_select" widget="boolean_button" options="{'terminology': 'yes_no'}"/>
+                            <button name="action_review_selected_questions" type="object"
+                                    string="Review Selected Questions" class="btn-primary"
+                                    style="display: inline; white-space: nowrap;"/>
+                        </group>
+
+
+                        <!-- Exam Configuration -->
                         <group string="Exam Configuration">
                             <field name="number_of_questions"/>
-                            <field name="passing_score"/>
+                            <field name="passing_score" required="1"/>
+                            <field name="scramble_questions"
+                                   help="If enabled, questions will be displayed in random order for each candidate"/>
                         </group>
 
                         <!-- Question Upload -->
                         <group string="Upload Questions">
-                            <field name="question_file" filename="question_file_name"/>
-                            <field name="question_file_name"/>
-                            <button name="import_questions" type="object" string="Import Questions" class="btn-primary"/>
+                            <field name="exam_file_ids">
+                                <tree editable="bottom">
+                                    <field name="file_name"/>
+                                    <field name="file_data"/>
+                                </tree>
+                            </field>
+                            <button name="import_questions" type="object" string="Import Questions"
+                                    class="btn-primary"/>
                         </group>
+
 
                         <!-- Imported Questions -->
                         <group string="Imported Questions">
@@ -62,7 +91,11 @@
                                 <tree editable="bottom">
                                     <field name="name"/>
                                     <field name="question_type"/>
-                                    <field name="options"/>
+                                    <field name="option_a" string="Option A" groups="base.group_user"/>
+                                    <field name="option_b" string="Option B" groups="base.group_user"/>
+                                    <field name="option_c" string="Option C" groups="base.group_user"/>
+                                    <field name="option_d" string="Option D" groups="base.group_user"/>
+                                    <field name="correct_answer" invisible="1"/>
                                 </tree>
                             </field>
                         </group>
@@ -77,20 +110,18 @@
             </field>
         </record>
 
+
         <!-- Action -->
         <record id="action_exam_list" model="ir.actions.act_window">
             <field name="name">Exams</field>
             <field name="res_model">exam.management</field>
             <field name="view_mode">tree,form</field>
-            <field name="view_ids" eval="[
-                Command.clear(),
-                (0, 0, {'view_mode': 'tree', 'view_id': ref('view_exam_tree')}),
-                (0, 0, {'view_mode': 'form', 'view_id': ref('view_exam_form')})
-            ]"/>
+            <field name="domain">[('name', '!=', 'Global Analytics')]</field>
             <field name="help" type="html">
                 <p class="o_view_nocontent_smiling_face">Create a new exam record</p>
             </field>
         </record>
+
 
     </data>
 </odoo>

@@ -1,0 +1,766 @@
+<odoo>
+    <template id="exam_paper_template" name="Professional Bank Exam">
+        <t t-call="Exam_Management.custom_exam_layout">
+            <div class="container-fluid py-4">
+                <style>/* Professional Bunna Bank Dark Red Styling */ :root { --primary-bunna-color: #511a10;
+                    --secondary-bunna-color: #7a2a1f; --accent-bunna-color: #a83a2f; --success-bunna-color: #2d7d32;
+                    --danger-bunna-color: #d32f2f; --light-bunna-color: #fafafa; --dark-bunna-color: #2c1810;
+                    --border-bunna-color: #d7ccc8; --warning-bunna-color: #f57c00; --coffee-light: #fef7f6;
+                    --coffee-medium: #efebe9; --coffee-dark: #511a10; --text-primary: #2c1810; --text-secondary:
+                    #5d4037; --background-light: #fef7f6; --background-medium: #efebe9; --shadow-light: rgba(81, 26, 16,
+                    0.1); --shadow-medium: rgba(81, 26, 16, 0.2); --shadow-dark: rgba(81, 26, 16, 0.3); } body {
+                    background: linear-gradient(135deg, var(--background-light), var(--background-medium)); font-family:
+                    'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; user-select: none; color: var(--text-primary);
+                    line-height: 1.6; } .exam-header { background: linear-gradient(135deg, var(--primary-bunna-color),
+                    var(--secondary-bunna-color)); color: white; padding: 40px 30px; border-radius: 20px; margin-bottom:
+                    30px; box-shadow: 0 12px 30px var(--shadow-medium); position: relative; overflow: hidden; }
+                    .exam-header::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+                    background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+                    animation: shimmer 3s infinite; } @keyframes shimmer { 0% { transform: translateX(-100%); } 100% {
+                    transform: translateX(100%); } } .exam-title { font-size: 2.5rem; font-weight: 700; margin: 0;
+                    text-align: center; } .exam-info { text-align: center; margin-top: 15px; font-size: 1.1rem; opacity:
+                    0.9; } .timer-container { background: rgba(255, 255, 255, 0.1); border-radius: 10px; padding: 15px;
+                    margin-top: 20px; text-align: center; } .timer { font-size: 1.5rem; font-weight: 600; margin: 0; }
+                    .timer.warning { color: var(--warning-bunna-color); animation: pulse 1s infinite; } .timer.danger {
+                    color: var(--danger-bunna-color); animation: pulse 0.5s infinite; } @keyframes pulse { 0%, 100% {
+                    opacity: 1; } 50% { opacity: 0.7; } } .part-section { background: white; border-radius: 15px;
+                    padding: 30px; margin-bottom: 30px; box-shadow: 0 4px 15px rgba(139, 69, 19, 0.1); border: 1px solid
+                    var(--border-bunna-color); } .part-header { background: linear-gradient(135deg,
+                    var(--primary-bunna-color), var(--secondary-bunna-color)); color: white; padding: 20px; border-radius: 10px;
+                    margin-bottom: 25px; text-align: center; } .part-title { font-size: 1.5rem; font-weight: 600;
+                    margin: 0; } .question-card { background: white; border: 2px solid var(--border-bunna-color);
+                    border-radius: 16px; padding: 30px; margin-bottom: 25px; transition: all 0.4s cubic-bezier(0.4, 0,
+                    0.2, 1); position: relative; box-shadow: 0 4px 12px var(--shadow-light); } .question-card:hover {
+                    border-color: var(--secondary-bunna-color); box-shadow: 0 8px 25px var(--shadow-medium); transform:
+                    translateY(-2px); } .question-card.current { border-color: var(--primary-bunna-color); box-shadow: 0
+                    0 0 4px var(--shadow-light), 0 8px 25px var(--shadow-medium); transform: translateY(-1px); }
+                    .question-number { background: var(--primary-bunna-color); color: white; width: 40px; height: 40px;
+                    border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600;
+                    position: absolute; top: -10px; left: 20px; } .question-text { font-size: 1.1rem; font-weight: 500;
+                    margin: 15px 0 20px 0; line-height: 1.6; padding-left: 50px; } .answer-options { padding-left: 50px;
+                    } .form-check { margin-bottom: 12px; padding: 12px; border-radius: 8px; transition: all 0.3s ease; }
+                    .form-check:hover { background-color: var(--coffee-light); } .form-check-input { width: 20px;
+                    height: 20px; margin-right: 12px; } .form-check-input:checked { background-color:
+                    var(--primary-bunna-color); border-color: var(--primary-bunna-color); } .form-check-label {
+                    font-size: 1rem; font-weight: 500; cursor: pointer; } .essay-textarea { border: 2px solid
+                    var(--border-bunna-color); border-radius: 8px; padding: 15px; font-size: 1rem; resize: vertical;
+                    min-height: 120px; transition: all 0.3s ease; } .essay-textarea:focus { border-color:
+                    var(--secondary-bunna-color); box-shadow: 0 0 0 3px rgba(160, 82, 45, 0.1); outline: none; }
+                    .navigation-buttons { background: white; border-radius: 12px; padding: 20px; margin: 30px 0;
+                    box-shadow: 0 4px 15px rgba(139, 69, 19, 0.1); border: 1px solid var(--border-bunna-color); }
+                    .nav-btn { background: linear-gradient(135deg, var(--primary-bunna-color),
+                    var(--secondary-bunna-color)); color: white; border: none; padding: 14px 28px; border-radius: 12px;
+                    font-weight: 600; font-size: 1rem; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0
+                    4px 12px var(--shadow-medium); position: relative; overflow: hidden; } .nav-btn::before { content:
+                    ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background:
+                    linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); transition: left 0.5s; }
+                    .nav-btn:hover::before { left: 100%; } .nav-btn:hover { transform: translateY(-3px); box-shadow: 0
+                    8px 20px var(--shadow-dark); color: white; } .nav-btn:disabled { background: #6b7280; transform:
+                    none; box-shadow: none; } .submit-section { background: linear-gradient(135deg,
+                    var(--success-bunna-color), #4caf50); color: white; border-radius: 20px; padding: 40px 30px;
+                    text-align: center; margin: 30px 0; box-shadow: 0 12px 30px var(--shadow-medium); position:
+                    relative; overflow: hidden; } .submit-section::before { content: ''; position: absolute; top: 0;
+                    left: 0; right: 0; bottom: 0; background: linear-gradient(45deg, transparent 30%,
+                    rgba(255,255,255,0.1) 50%, transparent 70%); animation: shimmer 4s infinite; } .submit-btn {
+                    background: white; color: var(--success-bunna-color); border: none; padding: 18px 45px;
+                    border-radius: 15px; font-size: 1.3rem; font-weight: 700; transition: all 0.4s cubic-bezier(0.4, 0,
+                    0.2, 1); box-shadow: 0 6px 15px var(--shadow-medium); position: relative; overflow: hidden; }
+                    .submit-btn::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height:
+                    100%; background: linear-gradient(90deg, transparent, rgba(76, 175, 80, 0.1), transparent);
+                    transition: left 0.6s; } .submit-btn:hover::before { left: 100%; } .submit-btn:hover { transform:
+                    translateY(-4px); box-shadow: 0 12px 30px var(--shadow-dark); color: var(--success-bunna-color); }
+                    .progress-bar { background: var(--border-bunna-color); height: 8px; border-radius: 4px; margin: 20px
+                    0; overflow: hidden; } .progress-fill { background: linear-gradient(90deg,
+                    var(--success-bunna-color), var(--accent-bunna-color)); height: 100%; transition: width 0.3s ease; }
+                    .question-nav { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px
+                    rgba(139, 69, 19, 0.1); border: 1px solid var(--border-bunna-color); position: sticky; top: 20px; }
+                    .nav-question-btn { background: var(--coffee-light); border: 2px solid var(--border-bunna-color);
+                    color: var(--dark-bunna-color); width: 45px; height: 45px; border-radius: 8px; font-weight: 600;
+                    margin: 4px; transition: all 0.3s ease; } .nav-question-btn:hover { background:
+                    var(--secondary-bunna-color); color: white; border-color: var(--secondary-bunna-color); }
+                    .nav-question-btn.answered { background: var(--success-bunna-color); color: white; border-color:
+                    var(--success-bunna-color); } .nav-question-btn.current { background: var(--primary-bunna-color);
+                    color: white; border-color: var(--primary-bunna-color); box-shadow: 0 0 0 3px rgba(139, 69, 19,
+                    0.3); } .nav-question-btn.visited { background: var(--warning-bunna-color); color: white;
+                    border-color: var(--warning-bunna-color); } .part-indicator { display: inline-block; padding: 4px
+                    12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; margin-left: 10px; }
+                    .part-indicator.true-false { background: var(--primary-bunna-color); color: white; }
+                    .part-indicator.multiple-choice { background: var(--secondary-bunna-color); color: white; }
+                    .part-indicator.essay { background: var(--accent-bunna-color); color: white; }
+                </style>
+                <!--  Exam Header  -->
+                <div class="exam-header">
+                    <h1 class="exam-title">
+                        <i class="fa fa-graduation-cap"/>
+                        <t t-esc="exam.name"/>
+                    </h1>
+                    <div class="exam-info">
+                        <i class="fa fa-clock"/>
+                        Duration:
+                        <strong>
+                            <t t-esc="exam.duration_minutes"/>
+                            minutes
+                        </strong>
+                        |
+                        <i class="fa fa-question-circle"/>
+                        <strong>
+                            <t t-esc="len(questions)"/>
+                            questions
+                        </strong>
+                    </div>
+                    <div class="timer-container">
+                        <p class="timer" id="exam-timer">Time Remaining: --:--</p>
+                    </div>
+                </div>
+                <!--  Progress Bar  -->
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill" style="width: 0%"/>
+                </div>
+                <!--  Grid: Question Form on Left, Navigation on Right  -->
+                <div class="row">
+                    <!--  Left Column: Exam Form  -->
+                    <div class="col-lg-9">
+                        <form action="/my/exams/submit" method="POST">
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <input type="hidden" name="exam_id" t-att-value="exam.id"/>
+                            <!--  Organize questions by type  -->
+                            <t t-set="true_false_questions"
+                               t-value="questions.filtered(lambda q: q.question_type == 'true_false')"/>
+                            <t t-set="multiple_choice_questions"
+                               t-value="questions.filtered(lambda q: q.question_type == 'multiple_choice')"/>
+                            <t t-set="essay_questions"
+                               t-value="questions.filtered(lambda q: q.question_type == 'essay')"/>
+                            <!--  Part 1: True/False Questions  -->
+                            <t t-if="true_false_questions">
+                                <div class="part-section" id="part-true-false">
+                                    <div class="part-header">
+                                        <h2 class="part-title">
+                                            <i class="fa fa-check-circle"/>
+                                            Part 1: True/False Questions
+                                            <span class="part-indicator true-false">
+                                                <t t-esc="len(true_false_questions)"/>
+                                                Questions
+                                            </span>
+                                        </h2>
+                                    </div>
+                                    <t t-set="qnum" t-value="0"/>
+                                    <t t-foreach="true_false_questions" t-as="q">
+                                        <t t-set="qnum" t-value="qnum + 1"/>
+                                        <div class="question-card" t-att-id="'q_' + str(q.id)"
+                                             data-question-type="true_false">
+                                            <div class="question-number">
+                                                <t t-esc="qnum"/>
+                                            </div>
+                                            <p class="question-text">
+                                                <t t-esc="q.name"/>
+                                            </p>
+                                            <div class="answer-options">
+                                                <div class="form-check">
+                                                    <input type="radio" class="form-check-input answer-input"
+                                                           t-att-name="'answer_' + str(q.id)" value="True"
+                                                           t-att-id="'true_' + str(q.id)"/>
+                                                    <label class="form-check-label" t-att-for="'true_' + str(q.id)">
+                                                        <i class="fa fa-check text-success"/>
+                                                        True
+                                                    </label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input type="radio" class="form-check-input answer-input"
+                                                           t-att-name="'answer_' + str(q.id)" value="False"
+                                                           t-att-id="'false_' + str(q.id)"/>
+                                                    <label class="form-check-label" t-att-for="'false_' + str(q.id)">
+                                                        <i class="fa fa-times text-danger"/>
+                                                        False
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </t>
+                                </div>
+                                <!-- Navigation buttons for Part 1 -->
+                                <div class="navigation-buttons">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <button type="button" class="nav-btn" onclick="showPreviousQuestion()">
+                                            <i class="fa fa-arrow-left"/>
+                                            Previous Question
+                                        </button>
+                                        <button type="button" class="nav-btn" onclick="showNextQuestion()">
+                                            <i class="fa fa-arrow-right"/>
+                                            Next Question
+                                        </button>
+                                    </div>
+                                </div>
+                            </t>
+                            <!--  Part 2: Multiple Choice Questions  -->
+                            <t t-if="multiple_choice_questions">
+                                <div class="part-section" id="part-multiple-choice">
+                                    <div class="part-header">
+                                        <h2 class="part-title">
+                                            <i class="fa fa-list-ul"/>
+                                            Part 2: Multiple Choice Questions
+                                            <span class="part-indicator multiple-choice">
+                                                <t t-esc="len(multiple_choice_questions)"/>
+                                                Questions
+                                            </span>
+                                        </h2>
+                                    </div>
+                                    <t t-set="qnum" t-value="0"/>
+                                    <t t-foreach="multiple_choice_questions" t-as="q">
+                                        <t t-set="qnum" t-value="qnum + 1"/>
+                                        <div class="question-card" t-att-id="'q_' + str(q.id)"
+                                             data-question-type="multiple_choice">
+                                            <div class="question-number">
+                                                <t t-esc="qnum"/>
+                                            </div>
+                                            <p class="question-text">
+                                                <t t-esc="q.name"/>
+                                            </p>
+                                            <div class="answer-options">
+                                                <t t-foreach="['a', 'b', 'c', 'd']" t-as="opt">
+                                                    <t t-set="opt_upper" t-value="opt.upper()"/>
+                                                    <div class="form-check">
+                                                        <input type="radio" class="form-check-input answer-input"
+                                                               t-att-name="'answer_' + str(q.id)" t-att-value="opt"
+                                                               t-att-id="opt + '_' + str(q.id)"/>
+                                                        <label class="form-check-label"
+                                                               t-att-for="opt + '_' + str(q.id)">
+                                                            <strong>
+                                                                <t t-esc="opt_upper"/>
+                                                                .
+                                                            </strong>
+                                                            <t t-esc="q['option_' + opt]"/>
+                                                        </label>
+                                                    </div>
+                                                </t>
+                                            </div>
+                                        </div>
+                                    </t>
+                                </div>
+                                <!-- Navigation buttons for Part 2 -->
+                                <div class="navigation-buttons">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <button type="button" class="nav-btn" onclick="showPreviousQuestion()">
+                                            <i class="fa fa-arrow-left"/>
+                                            Previous Question
+                                        </button>
+                                        <button type="button" class="nav-btn" onclick="showNextQuestion()">
+                                            <i class="fa fa-arrow-right"/>
+                                            Next Question
+                                        </button>
+                                    </div>
+                                </div>
+                            </t>
+                            <!--  Part 3: Essay Questions  -->
+                            <t t-if="essay_questions">
+                                <div class="part-section" id="part-essay">
+                                    <div class="part-header">
+                                        <h2 class="part-title">
+                                            <i class="fa fa-edit"/>
+                                            Part 3: Essay Questions
+                                            <span class="part-indicator essay">
+                                                <t t-esc="len(essay_questions)"/>
+                                                Questions
+                                            </span>
+                                        </h2>
+                                    </div>
+                                    <t t-set="qnum" t-value="0"/>
+                                    <t t-foreach="essay_questions" t-as="q">
+                                        <t t-set="qnum" t-value="qnum + 1"/>
+                                        <div class="question-card" t-att-id="'q_' + str(q.id)"
+                                             data-question-type="essay">
+                                            <div class="question-number">
+                                                <t t-esc="qnum"/>
+                                            </div>
+                                            <p class="question-text">
+                                                <t t-esc="q.name"/>
+                                            </p>
+                                            <div class="answer-options">
+                                                <textarea class="form-control essay-textarea answer-input"
+                                                          t-att-name="'answer_' + str(q.id)"
+                                                          placeholder="Write your detailed answer here..." rows="6"/>
+                                            </div>
+                                        </div>
+                                    </t>
+                                </div>
+                                <!-- Navigation buttons for Part 3 -->
+                            <div class="navigation-buttons">
+                                <div class="d-flex justify-content-between align-items-center">
+                                        <button type="button" class="nav-btn" onclick="showPreviousQuestion()">
+                                        <i class="fa fa-arrow-left"/>
+                                            Previous Question
+                                    </button>
+                                        <button type="button" class="nav-btn" onclick="showNextQuestion()">
+                                        <i class="fa fa-arrow-right"/>
+                                            Next Question
+                                    </button>
+                                </div>
+                            </div>
+                            </t>
+
+                            <!--  Submit Section  -->
+                            <div class="submit-section">
+                                <h3>
+                                    <i class="fa fa-graduation-cap"/>
+                                    Ready to Submit Your Exam?
+                                </h3>
+                                <p>Please review all your answers before submitting. You cannot change your answers
+                                    after submission.
+                                </p>
+                                <button type="submit" class="submit-btn">
+                                    <i class="fa fa-paper-plane"/>
+                                    Submit My Exam
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    <!--  Right Column: Navigation  -->
+                    <div class="col-lg-3">
+                        <div class="question-nav">
+                            <h5 class="text-center mb-3">
+                                <i class="fa fa-compass"/>
+                                Question Navigator
+                            </h5>
+                            <!--  True/False Section  -->
+                            <t t-if="true_false_questions">
+                                <div class="mb-3">
+                                    <h6 class="text-primary mb-2">
+                                        <i class="fa fa-check-circle"/>
+                                        True/False (
+                                        <t t-esc="len(true_false_questions)"/>
+                                        )
+                                    </h6>
+                                    <div class="d-flex flex-wrap">
+                                        <t t-foreach="true_false_questions" t-as="q" t-as-index="q_index">
+                                            <button type="button" class="nav-question-btn" t-att-data-question-id="q.id"
+                                                    t-att-id="'nav_btn_' + str(q.id)">
+                                                <t t-esc="q_index + 1"/>
+                                            </button>
+                                        </t>
+                                    </div>
+                                </div>
+                            </t>
+                            <!--  Multiple Choice Section  -->
+                            <t t-if="multiple_choice_questions">
+                                <div class="mb-3">
+                                    <h6 class="text-info mb-2">
+                                        <i class="fa fa-list-ul"/>
+                                        Multiple Choice (
+                                        <t t-esc="len(multiple_choice_questions)"/>
+                                        )
+                                    </h6>
+                                    <div class="d-flex flex-wrap">
+                                        <t t-foreach="multiple_choice_questions" t-as="q" t-as-index="q_index">
+                                            <button type="button" class="nav-question-btn" t-att-data-question-id="q.id"
+                                                    t-att-id="'nav_btn_' + str(q.id)">
+                                                <t t-esc="q_index + 1"/>
+                                            </button>
+                                        </t>
+                                    </div>
+                                </div>
+                            </t>
+                            <!--  Essay Section  -->
+                            <t t-if="essay_questions">
+                                <div class="mb-3">
+                                    <h6 class="text-warning mb-2">
+                                        <i class="fa fa-edit"/>
+                                        Essay (
+                                        <t t-esc="len(essay_questions)"/>
+                                        )
+                                    </h6>
+                                    <div class="d-flex flex-wrap">
+                                        <t t-foreach="essay_questions" t-as="q" t-as-index="q_index">
+                                            <button type="button" class="nav-question-btn" t-att-data-question-id="q.id"
+                                                    t-att-id="'nav_btn_' + str(q.id)">
+                                                <t t-esc="q_index + 1"/>
+                                            </button>
+                                        </t>
+                                    </div>
+                                </div>
+                            </t>
+                            <hr/>
+                            <div class="text-center">
+                                <small class="text-muted">
+                                    <i class="fa fa-info-circle"/>
+                                    Legend:
+                                    <br/>
+                                    <span class="badge bg-success">Answered</span>
+                                    <span class="badge bg-warning">Visited</span>
+                                    <span class="badge bg-primary">Current</span>
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <script type="text/javascript">
+                document.addEventListener('DOMContentLoaded', () => {
+                const questions = document.querySelectorAll('.question-card');
+                const navButtons = document.querySelectorAll('.nav-question-btn');
+                const inputs = document.querySelectorAll('.answer-input');
+                let currentQuestionIndex = 0;
+                const seenQuestions = new Set();
+                const answeredQuestions = new Set();
+
+                // Timer setup
+                const durationMinutes = parseInt(<t t-esc="exam.duration_minutes"/>);
+                let timeLeft = durationMinutes * 60;
+
+                const timerDisplay = document.getElementById('exam-timer');
+
+                function updateTimerDisplay() {
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                timerDisplay.textContent = `Time Remaining:
+                ${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                if (timeLeft &lt;= 300) {
+                timerDisplay.classList.add('danger');
+                } else if (timeLeft &lt;= 600) {
+                timerDisplay.classList.add('warning');
+                }
+                }
+
+                function startTimer() {
+                updateTimerDisplay();
+                const timerInterval = setInterval(() => {
+                timeLeft--;
+                if (timeLeft &lt;= 0) {
+                clearInterval(timerInterval);
+                timerDisplay.textContent = "Time's up! Submitting...";
+                document.querySelector('form').submit();
+                } else {
+                updateTimerDisplay();
+                }
+                }, 1000);
+                }
+
+                function showQuestion(index) {
+                questions.forEach(q => {
+                q.classList.remove('current');
+                q.style.display = 'none';
+                });
+                if (questions[index]) {
+                questions[index].style.display = 'block';
+                questions[index].classList.add('current');
+                currentQuestionIndex = index;
+                const questionId = questions[index].getAttribute('id').replace('q_', '');
+                seenQuestions.add(questionId);
+                updateNavigation();
+                updateProgress();
+                }
+                }
+
+                function updateNavigation() {
+                navButtons.forEach(btn => {
+                const questionId = btn.getAttribute('data-question-id');
+                const isCurrent = questions[currentQuestionIndex] &amp;&amp;
+                questions[currentQuestionIndex].getAttribute('id') === 'q_' + questionId;
+                const isAnswered = answeredQuestions.has(questionId);
+                const isVisited = seenQuestions.has(questionId);
+                btn.classList.remove('current', 'answered', 'visited');
+                if (isCurrent) {
+                btn.classList.add('current');
+                } else if (isAnswered) {
+                btn.classList.add('answered');
+                } else if (isVisited) {
+                btn.classList.add('visited');
+                }
+                });
+                }
+
+                function updateProgress() {
+                const progress = (answeredQuestions.size / questions.length) * 100;
+                document.getElementById('progress-fill').style.width = progress + '%';
+                }
+
+                function isAnswered(questionId) {
+                const els = document.getElementsByName('answer_' + questionId);
+                return Array.from(els).some(el => {
+                if (el.type === 'radio') return el.checked;
+                if (el.tagName === 'TEXTAREA') return el.value.trim() !== '';
+                return false;
+                });
+                }
+
+                window.navigateToPart = function(partId) {
+                const targetPart = document.getElementById(partId);
+                if (targetPart) {
+                targetPart.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+                }
+
+                window.showPreviousQuestion = function() {
+                showQuestion(Math.max(0, currentQuestionIndex - 1));
+                }
+
+                window.showNextQuestion = function() {
+                showQuestion(Math.min(questions.length - 1, currentQuestionIndex + 1));
+                }
+
+                navButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                const questionId = btn.getAttribute('data-question-id');
+                const questionIndex = Array.from(questions).findIndex(q => q.getAttribute('id') === 'q_' + questionId);
+                if (questionIndex !== -1) {
+                showQuestion(questionIndex);
+                }
+                });
+                });
+
+
+
+                inputs.forEach(input => {
+                input.addEventListener('input', () => {
+                const questionId = input.name.replace('answer_', '');
+                if (isAnswered(questionId)) {
+                answeredQuestions.add(questionId);
+                } else {
+                answeredQuestions.delete(questionId);
+                }
+                updateNavigation();
+                updateProgress();
+                });
+                });
+
+                // Keyboard navigation
+                document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                showQuestion(Math.max(0, currentQuestionIndex - 1));
+                } else if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                showQuestion(Math.min(questions.length - 1, currentQuestionIndex + 1));
+                }
+                });
+
+                // Enhanced Security Features
+                let warningCount = 0;
+                const MAX_WARNINGS = 3;
+                let isFullscreen = false;
+                let lastActivity = Date.now();
+                const INACTIVITY_TIMEOUT = 30000; // 30 seconds
+
+                // Anti-screenshot and tab switching detection
+                function detectScreenshot() {
+                    // Detect PrintScreen key
+                    document.addEventListener('keydown', (e) => {
+                        if (e.key === 'PrintScreen' || e.keyCode === 44) {
+                            e.preventDefault();
+                            handleViolation('Screenshot detected!');
+                        }
+                    });
+
+                    // Detect right-click context menu
+                    document.addEventListener('contextmenu', (e) => {
+                        e.preventDefault();
+                        handleViolation('Right-click context menu is disabled!');
+                    });
+
+                    // Detect common screenshot shortcuts
+                    document.addEventListener('keydown', (e) => {
+                        if ((e.ctrlKey &amp;&amp; e.shiftKey &amp;&amp; e.key === 'I') || // Ctrl+Shift+I
+                            (e.ctrlKey &amp;&amp; e.shiftKey &amp;&amp; e.key === 'J') || // Ctrl+Shift+J
+                            (e.ctrlKey &amp;&amp; e.shiftKey &amp;&amp; e.key === 'C') || // Ctrl+Shift+C
+                            (e.ctrlKey &amp;&amp; e.key === 'S') || // Ctrl+S
+                            (e.ctrlKey &amp;&amp; e.key === 'U') || // Ctrl+U
+                            (e.ctrlKey &amp;&amp; e.key === 'P') || // Ctrl+P
+                            (e.metaKey &amp;&amp; e.key === 'S') || // Cmd+S (Mac)
+                            (e.metaKey &amp;&amp; e.key === 'P')) { // Cmd+P (Mac)
+                            e.preventDefault();
+                            handleViolation('Screenshot/Inspect shortcut detected!');
+                        }
+                    });
+
+                    // Additional screenshot detection features
+                    // Detect clipboard operations
+                    document.addEventListener('copy', (e) => {
+                        e.preventDefault();
+                        handleViolation('Copy operation detected!');
+                    });
+
+                    document.addEventListener('cut', (e) => {
+                        e.preventDefault();
+                        handleViolation('Cut operation detected!');
+                    });
+
+                    // Detect drag and drop
+                    document.addEventListener('dragstart', (e) => {
+                        e.preventDefault();
+                        handleViolation('Drag operation detected!');
+                    });
+
+                    // Detect selection
+                    document.addEventListener('selectstart', (e) => {
+                        e.preventDefault();
+                        handleViolation('Text selection detected!');
+                    });
+
+                    // Detect F12 key
+                    document.addEventListener('keydown', (e) => {
+                        if (e.key === 'F12') {
+                            e.preventDefault();
+                            handleViolation('Developer tools shortcut detected!');
+                        }
+                    });
+
+                    // Detect Alt+Tab
+                    document.addEventListener('keydown', (e) => {
+                        if (e.altKey &amp;&amp; e.key === 'Tab') {
+                            e.preventDefault();
+                            handleViolation('Alt+Tab detected!');
+                        }
+                    });
+
+                    // Detect Windows key
+                    document.addEventListener('keydown', (e) => {
+                        if (e.key === 'Meta' || e.key === 'Win') {
+                            e.preventDefault();
+                            handleViolation('Windows key detected!');
+                        }
+                    });
+
+                    // Detect Escape key
+                    document.addEventListener('keydown', (e) => {
+                        if (e.key === 'Escape') {
+                            e.preventDefault();
+                            handleViolation('Escape key detected!');
+                        }
+                    });
+
+                    // Detect browser back/forward
+                    window.addEventListener('popstate', (e) => {
+                        e.preventDefault();
+                        handleViolation('Browser navigation detected!');
+                    });
+                }
+
+                // Tab switching detection
+                function detectTabSwitch() {
+                    document.addEventListener('visibilitychange', () => {
+                        if (document.hidden) {
+                            handleViolation('Tab switching detected!');
+                        }
+                    });
+
+                    // Detect window focus loss
+                    window.addEventListener('blur', () => {
+                        handleViolation('Window focus lost!');
+                    });
+                }
+
+                // Activity monitoring
+                function monitorActivity() {
+                    const events = ['mousedown', 'mousemove', 'keypress', 'scroll', 'touchstart', 'click'];
+                    
+                    events.forEach(event => {
+                        document.addEventListener(event, () => {
+                            lastActivity = Date.now();
+                        });
+                    });
+
+                    // Check for inactivity
+                    setInterval(() => {
+                        if (Date.now() - lastActivity > INACTIVITY_TIMEOUT) {
+                            handleViolation('Inactivity detected!');
+                        }
+                    }, 5000);
+                }
+
+                // Handle violations
+                function handleViolation(message) {
+                    warningCount++;
+                    
+                    // Store violation details for submission
+                    if (!window.violationDetails) {
+                        window.violationDetails = [];
+                    }
+                    window.violationDetails.push({
+                        message: message,
+                        timestamp: new Date().toISOString(),
+                        warningNumber: warningCount
+                    });
+                    
+                    if (warningCount >= MAX_WARNINGS) {
+                        // Disqualify the user
+                        alert('⚠️ EXAMINATION VIOLATION DETECTED!\n\n' + message + '\n\nYou have been disqualified from this exam due to multiple violations.\nYour exam will be submitted automatically and you will not be allowed to retake this exam.');
+                        
+                        // Add violation details to form
+                        const form = document.querySelector('form');
+                        if (form) {
+                            // Create hidden input for violation details
+                            const violationInput = document.createElement('input');
+                            violationInput.type = 'hidden';
+                            violationInput.name = 'violation_details';
+                            violationInput.value = JSON.stringify(window.violationDetails);
+                            form.appendChild(violationInput);
+                            
+                            // Create hidden input for disqualified status
+                            const disqualifiedInput = document.createElement('input');
+                            disqualifiedInput.type = 'hidden';
+                            disqualifiedInput.name = 'disqualified';
+                            disqualifiedInput.value = 'true';
+                            form.appendChild(disqualifiedInput);
+                            
+                            try {
+                                form.submit();
+                            } catch (error) {
+                                console.error('Form submission failed:', error);
+                                // Fallback: redirect to dashboard
+                                window.location.href = '/exam/dashboard';
+                            }
+                        } else {
+                            // Fallback: redirect to dashboard
+                            window.location.href = '/exam/dashboard';
+                        }
+                        return;
+                    }
+
+                    // Show warning
+                    const warningDiv = document.createElement('div');
+                    warningDiv.style.cssText = `
+                        position: fixed;
+                        top: 50%;
+                        left: 50%;
+                        transform: translate(-50%, -50%);
+                        background: linear-gradient(135deg, #d32f2f, #b71c1c);
+                        color: white;
+                        padding: 30px;
+                        border-radius: 15px;
+                        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+                        z-index: 10000;
+                        text-align: center;
+                        font-size: 18px;
+                        font-weight: bold;
+                        max-width: 400px;
+                    `;
+                    warningDiv.innerHTML = `
+                        <div style="font-size: 48px; margin-bottom: 20px;">⚠️</div>
+                        <div style="margin-bottom: 15px;">EXAMINATION VIOLATION!</div>
+                        <div style="margin-bottom: 20px; font-size: 14px;">${message}</div>
+                        <div style="margin-bottom: 20px; font-size: 14px;">Warning ${warningCount}/${MAX_WARNINGS}</div>
+                        <div style="font-size: 12px; opacity: 0.8;">Next violation will result in disqualification</div>
+                    `;
+                    
+                    document.body.appendChild(warningDiv);
+                    
+                    // Remove warning after 5 seconds
+                    setTimeout(() => {
+                        if (warningDiv.parentNode) {
+                            warningDiv.parentNode.removeChild(warningDiv);
+                        }
+                    }, 5000);
+                }
+
+                // Initialize security features
+                detectScreenshot();
+                detectTabSwitch();
+                monitorActivity();
+
+                // Initialize
+                showQuestion(0);
+                startTimer();
+                });
+            </script>
+
+        </t>
+    </template>
+</odoo>

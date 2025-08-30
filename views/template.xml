@@ -1,0 +1,23 @@
+<odoo>
+    <!-- Custom layout that inherits website.layout -->
+    <template id="custom_exam_layout" inherit_id="website.layout">
+
+        <!-- Remove header -->
+        <xpath expr="//header" position="replace">
+            <div></div>
+        </xpath>
+
+        <!-- Remove footer -->
+        <xpath expr="//footer" position="replace">
+            <div></div>
+        </xpath>
+
+        <!-- Insert our custom content inside wrapwrap -->
+        <xpath expr="//div[@id='wrapwrap']" position="replace">
+            <div id="wrapwrap">
+                <t t-raw="0"/>
+            </div>
+        </xpath>
+
+    </template>
+</odoo>

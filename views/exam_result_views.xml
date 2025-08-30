@@ -1,13 +1,27 @@
 <odoo>
+    <record id="action_report_generic_pdf" model="ir.actions.report">
+        <field name="name">Generic Report</field>
+        <field name="model">exam.result</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">Exam_Management.report_generic_pdf</field>
+        <field name="report_file">Exam_Management.report_generic_pdf</field>
+        <field name="print_report_name">'Generic_Report_' + object.employee_id.name</field>
+    </record>
+
     <record id="view_exam_result_tree" model="ir.ui.view">
         <field name="name">exam.result.tree</field>
         <field name="model">exam.result</field>
         <field name="arch" type="xml">
-            <tree string="Exam Results">
+            <tree string="Exam Results" create="0">
+                <header>
+                    <button name="action_report_generic_pdf" type="object"
+                            string="Export to PDF" class="btn-primary"/>
+                </header>
                 <field name="employee_id"/>
-                <field name="exam_id"/>
+                <field name="department_id" string="Department" readonly="1"/>
                 <field name="score"/>
                 <field name="passed"/>
+                <field name="ranking"/>
                 <field name="remarks"/>
             </tree>
         </field>
@@ -21,14 +35,12 @@
                 <sheet>
                     <group>
                         <field name="employee_id"/>
-                        <field name="exam_id"/>
-                        <field name="score"/>
+                        <field name="department_id" string="Department" readonly="1"/>
+                        <field name="score" readonly="1"/>
                         <field name="passed" readonly="1"/>
+                        <field name="ranking" readonly="1"/>
                         <field name="remarks"/>
                     </group>
-                    <footer>
-                        <button name="action_print_scorecard" string="Print Scorecard" type="object" class="oe_highlight"/>
-                    </footer>
                 </sheet>
             </form>
         </field>
@@ -39,5 +51,4 @@
         <field name="res_model">exam.result</field>
         <field name="view_mode">tree,form</field>
     </record>
-
 </odoo>

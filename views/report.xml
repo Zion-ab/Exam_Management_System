@@ -1,0 +1,52 @@
+<odoo>
+    <template id="report_generic_pdf">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <h2 style="text-align:center;">Exam Results Report</h2>
+
+                    <table class="table table-sm table-bordered" style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="background-color:#f2f2f2;">
+                                <th style="border:1px solid #000;">Employee</th>
+                                <th style="border:1px solid #000;">Department</th>
+                                <th style="border:1px solid #000;">Exam</th>
+                                <th style="border:1px solid #000;">Score</th>
+                                <th style="border:1px solid #000;">Passed</th>
+                                <th style="border:1px solid #000;">Ranking</th>
+                                <th style="border:1px solid #000;">Remarks</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="docs" t-as="doc">
+                                <tr>
+                                    <td style="border:1px solid #000;">
+                                        <t t-esc="doc.employee_id.name"/>
+                                    </td>
+                                    <td style="border:1px solid #000;">
+                                        <t t-esc="doc.employee_id.department_id.name"/>
+                                    </td>
+                                    <td style="border:1px solid #000;">
+                                        <t t-esc="doc.exam_id.name"/>
+                                    </td>
+                                    <td style="border:1px solid #000;">
+                                        <t t-esc="doc.score"/>
+                                    </td>
+                                    <td style="border:1px solid #000;">
+                                        <t t-esc="doc.passed and 'Yes' or 'No'"/>
+                                    </td>
+                                    <td style="border:1px solid #000;">
+                                        <t t-esc="doc.ranking"/>
+                                    </td>
+                                    <td style="border:1px solid #000;">
+                                        <t t-esc="doc.remarks or '—'"/>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+        <!-- Action: View Exam Question Display -->
+        <record id="action_exam_question_display" model="ir.actions.act_window">
+            <field name="name">Display Exam Questions</field>
+            <field name="res_model">exam.question.display</field>
+            <field name="view_mode">form</field>
+            <field name="target">current</field>
+        </record>
+
+        <!-- Fixed: Form View for Taking the Exam (NO t-foreach used) -->
+        <record id="view_exam_taking_form" model="ir.ui.view">
+            <field name="name">exam.question.display</field>
+            <field name="model">exam.question.display</field>
+            <field name="arch" type="xml">
+                <form string="Take Exam" create="false" edit="false">
+                    <sheet>
+                        <group>
+                            <field name="exam_id"/>
+                        </group>
+
+                        <group string="Multiple Choice Questions">
+                            <field name="mcq_lines">
+                                <tree editable="bottom">
+                                    <field name="name"/>
+                                    <field name="option_a" widget="radio"/>
+                                    <field name="option_b" widget="radio"/>
+                                    <field name="option_c" widget="radio"/>
+                                    <field name="option_d" widget="radio"/>
+                                    <!--                                    <field name="selected_answer"/>-->
+                                </tree>
+                            </field>
+                        </group>
+
+                        <group string="True/False Questions">
+                            <field name="tf_lines">
+                                <tree editable="bottom">
+                                    <field name="name"/>
+                                    <field name="true_false_answer"/>
+                                    <!--                                    <field name="selected_tf_answer"/>-->
+                                </tree>
+                            </field>
+                        </group>
+
+                        <group string="Essay Questions">
+                            <field name="essay_lines">
+                                <tree editable="bottom">
+                                    <field name="name"/>
+                                    <field name="essay_answer"/>
+                                </tree>
+                            </field>
+                        </group>
+                    </sheet>
+
+                    <footer>
+                        <button string="Submit Exam" type="object" name="submit_exam" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <!-- Action: Launch Exam Taking Form -->
+        <record id="action_exam_taking" model="ir.actions.act_window">
+            <field name="name">Take Exam</field>
+            <field name="res_model">exam.question.display</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_exam_taking_form"/>
+            <field name="target">current</field>
+        </record>
+
+        <!-- Original Exam Question Setup View -->
+        <record id="view_exam_question_display_form" model="ir.ui.view">
+            <field name="name">exam.question.display.form</field>
+            <field name="model">exam.question.display</field>
+            <field name="arch" type="xml">
+                <form string="Exam Questions">
+                    <header>
+                        <h3>Sample Exam Paper</h3>
+                    </header>
+                    <sheet>
+                        <group>
+                            <field name="exam_id" onchange="_onchange_exam_id" options="{'no_create': True}"/>
+                        </group>
+
+                        <group string="Multiple Choice Questions">
+                            <field name="mcq_lines" widget="one2many_list">
+                                <tree editable="bottom">
+                                    <field name="name"/>
+                                    <field name="option_a" widget="radio"/>
+                                    <field name="option_b" widget="radio"/>
+                                    <field name="option_c" widget="radio"/>
+                                    <field name="option_d" widget="radio"/>
+                                    <field name="correct_answer"/>
+                                </tree>
+                            </field>
+                        </group>
+
+                        <group string="True/False Questions">
+                            <field name="tf_lines" widget="one2many_list">
+                                <tree editable="bottom">
+                                    <field name="name"/>
+                                    <field name="true_false_answer"/>
+                                </tree>
+                            </field>
+                        </group>
+
+                        <group string="Essay Questions">
+                            <field name="essay_lines" widget="one2many_list">
+                                <tree editable="bottom">
+                                    <field name="name"/>
+                                    <field name="essay_answer"/>
+                                </tree>
+                            </field>
+                        </group>
+                        <footer>
+                            <button string="Submit Exam" type="object" name="submit_exam" class="btn-primary"/>
+                            <button string="Cancel" class="btn-secondary" special="cancel"/>
+                        </footer>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,106 @@
+<odoo>
+    <!-- HR Admin Group - Full access to everything -->
+    <record id="group_exam_hr_admin" model="res.groups">
+        <field name="name">HR Admin</field>
+        <field name="category_id" ref="base.module_category_human_resources"/>
+        <field name="users" eval="[(4, ref('base.user_admin'))]"/>
+    </record>
+
+    <!-- Examiner Group - Limited access to question bank and assigned submissions -->
+    <!-- Examiner Group - Can create questions in the question bank -->
+    <record id="group_exam_examiner" model="res.groups">
+        <field name="name">Examiner</field>
+        <field name="category_id" ref="base.module_category_human_resources"/>
+    </record>
+
+    <record id="rule_exam_question_examiner" model="ir.rule">
+        <field name="name">Examiner: Manage Questions</field>
+        <field name="model_id" ref="Exam_Management.model_exam_question"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('Exam_Management.group_exam_examiner'))]"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+
+
+    <!-- Candidate Group - No backend access, only portal -->
+    <record id="group_exam_candidate" model="res.groups">
+        <field name="name">Candidate</field>
+        <field name="category_id" ref="base.module_category_human_resources"/>
+    </record>
+
+    <!-- Record Rule: Examiner sees only submissions for exams they're assigned to -->
+    <record id="rule_exam_submission_examiner" model="ir.rule">
+        <field name="name">Examiner: Assigned Exam Submissions</field>
+        <field name="model_id" ref="Exam_Management.model_exam_submission"/>
+        <field name="domain_force">[('exam_id.examiner_ids', 'in', user.id)]</field>
+        <field name="groups" eval="[(4, ref('Exam_Management.group_exam_examiner'))]"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+
+
+    <!-- Record Rule: Examiner sees only answers in submissions they are assigned to -->
+    <record id="rule_exam_answer_examiner" model="ir.rule">
+        <field name="name">Examiner: Answers of Assigned Submissions</field>
+        <field name="model_id" ref="Exam_Management.model_exam_answer"/>
+        <field name="domain_force">[('submission_id.exam_id.examiner_ids','in', user.id)]</field>
+        <field name="groups" eval="[(4, ref('Exam_Management.group_exam_examiner'))]"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+
+    <!-- Optional: Examiner can write/update all answers for grading -->
+    <record id="exam_answer_examiner_rule" model="ir.rule">
+        <field name="name">Examiner Answer Write Rule</field>
+        <field name="model_id" ref="model_exam_answer"/>
+        <field name="groups" eval="[(4, ref('Exam_Management.group_exam_examiner'))]"/>
+        <field name="domain_force">[('submission_id.exam_id.examiner_ids','in', user.id)]</field>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+
+    <record id="rule_exam_result_examiner" model="ir.rule">
+        <field name="name">Examiner: Exam Results for Assigned Submissions</field>
+        <field name="model_id" ref="Exam_Management.model_exam_result"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('Exam_Management.group_exam_examiner'))]"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+
+    <record id="rule_examiner_hr_employee" model="ir.rule">
+        <field name="name">Examiner: HR Employee read access</field>
+        <field name="model_id" ref="hr.model_hr_employee"/>
+        <field name="domain_force">[(1, '=', 1)]</field> <!-- allow all employees -->
+        <field name="groups" eval="[(4, ref('Exam_Management.group_exam_examiner'))]"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="0"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+
+
+    <record id="portal_employee_read" model="ir.rule">
+        <field name="name">Portal Employee Read Access</field>
+        <field name="model_id" ref="hr.model_hr_employee"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="0"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+
+
+</odoo>

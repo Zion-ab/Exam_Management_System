@@ -1,0 +1,28 @@
+/* Style the top navbar */
+.o_main_navbar {
+    background-color: #511a10 !important;
+}
+
+/* Style the primary buttons */
+.btn-primary {
+    background-color: #511a10 !important;
+    border-color: #511a10 !important;
+}
+
+/* Sidebar background */
+.o_web_client .o_menu_sidebar {
+    background-color: #4e342e !important;
+    color: #fff !important;
+}
+
+/* Highlight menu app (main section inside sidebar) */
+.o_web_client .o_menu_sidebar .o_menu_entry {
+    background-color: #6d4c41 !important;
+    color: #fff !important;
+}
+
+/* Hover effect */
+.o_web_client .o_menu_sidebar .o_menu_entry:hover {
+    background-color: #8d6e63 !important;
+    color: #fff !important;
+}

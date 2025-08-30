@@ -1,27 +1,90 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <odoo>
-    <!-- Top-level menu -->
-    <menuitem id="menu_root" name="Buna Bank Exam Management" sequence="1"/>
+    <!-- Top-level menu - Only visible to HR Admin and Examiner -->
+    <menuitem id="menu_root" name="Bunna Bank Exam Management" sequence="0"
+              groups="Exam_Management.group_exam_hr_admin,Exam_Management.group_exam_examiner"/>
 
-    <!-- Submenu: Exams -->
-    <menuitem id="exams_list" name="Exams" parent="menu_root" action="action_exam_list" sequence="4"/>
+    <!-- Submenu: Exams - Only for HR Admin -->
+    <menuitem id="exams_list" name="Exams" parent="menu_root" action="action_exam_list" sequence="1"
+              groups="Exam_Management.group_exam_hr_admin,Exam_Management.group_exam_examiner"/>
 
-    <!-- Submenu: Exam Takers (Editable) -->
-    <menuitem id="exam_takers" name="Exam Takers" parent="menu_root" action="action_exam_taker" sequence="5"/>
+    <!-- Submenu: Exam Takers (System Users) - Only for HR Admin -->
+    <menuitem id="exam_takers" name="System Users" parent="menu_root" action="action_system_users" sequence="2"
+              groups="Exam_Management.group_exam_hr_admin"/>
 
-    <!-- Submenu: Exam Results -->
+    <!-- Submenu: Exam Results - Only for HR Admin -->
     <menuitem id="menu_exam_results"
               name="Exam Results"
               parent="menu_root"
-              action="action_exam_result"
+              action="action_exam_kanban_main"
+              sequence="3"
+              groups="Exam_Management.group_exam_hr_admin"/>
+
+    <!-- Submenu: Question Bank - For HR Admin and Examiner -->
+    <menuitem id="menu_exam_questions"
+              name="Question Bank"
+              parent="menu_root"
+              sequence="4"
+              groups="Exam_Management.group_exam_hr_admin,Exam_Management.group_exam_examiner"/>
+
+    <!-- Submenu: Create Question - For HR Admin and Examiner -->
+    <menuitem id="menu_create_question"
+              name="Create Question"
+              parent="menu_exam_questions"
+              action="action_exam_question_bank"
+              sequence="1"
+              groups="Exam_Management.group_exam_hr_admin,Exam_Management.group_exam_examiner"/>
+
+    <!-- Submenu: Import Question - For HR Admin and Examiner -->
+    <menuitem id="menu_import_question"
+              name="Import Question"
+              parent="menu_exam_questions"
+              action="action_question_import"
+              sequence="2"
+              groups="Exam_Management.group_exam_hr_admin,Exam_Management.group_exam_examiner"/>
+
+    <!-- Submenu: Submissions - For HR Admin and Examiner -->
+    <menuitem id="menu_exam_submissions"
+              name="Exam Submissions"
+              parent="menu_root"
+              action="action_exam_submissions"
+              sequence="5"
+              groups="Exam_Management.group_exam_hr_admin,Exam_Management.group_exam_examiner"/>
+
+
+    <menuitem id="menu_exam_activity_log"
+              name="Activity Logs"
+              parent="menu_root"
+              action="action_exam_activity_log"
+              groups="base.group_system"
+
+    />
+
+    <menuitem id="menu_user_auth_log"
+              name="User Activity"
+              action="action_user_auth_log"
+              parent="menu_root"
+              groups="base.group_system"/>
+
+    <!-- HR Reports Menu -->
+    <menuitem id="menu_exam_reports"
+              name="Reports"
+              parent="menu_root"
+              groups="Exam_Management.group_exam_hr_admin"
               sequence="6"/>
 
+    <!-- Exam Analytics Menu -->
+    <menuitem id="menu_exam_analytics"
+              name="Analytics Dashboard"
+              parent="menu_exam_reports"
+              action="action_exam_analytics"
+              sequence="10"/>
 
-    <!-- Submenu: Manage Exams -->
-    <menuitem id="menu_exam_setup" name="Manage Exams" parent="menu_root" action="action_exam_management" sequence="2"/>
 
-    <!-- Submenu: Question Bank -->
-    <menuitem id="menu_exam_questions" name="Question Bank" parent="menu_root" action="action_exam_question_bank"
-              sequence="3"/>
-
+    <!-- Global Analytics Menu -->
+    <menuitem id="menu_global_analytics"
+              name="Global Analytics"
+              parent="menu_exam_reports"
+              action="action_global_analytics"
+              sequence="20"/>
 </odoo>

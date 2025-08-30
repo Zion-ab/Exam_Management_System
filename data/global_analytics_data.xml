@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="global_analytics_singleton" model="global.analytics">
+        <field name="total_exams_count">0</field>
+        <field name="total_candidates_count">0</field>
+        <field name="pending_grading_count">0</field>
+        <field name="recruitment_exams_count">0</field>
+        <field name="promotion_exams_count">0</field>
+    </record>
+</odoo>

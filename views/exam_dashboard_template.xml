@@ -1,0 +1,452 @@
+<odoo>
+    <template id="exam_dashboard_template" name="Exam Dashboard">
+        <t t-call="web.basic_layout">
+            <t t-set="user" t-value="request.env.user"/>
+            <t t-set="btn_style" t-value="'btn custom-bunna-btn'"/>
+            <style>/* Professional Bunna Bank Dark Red Styling */ :root { --primary-bunna-color: #511a10;
+                --secondary-bunna-color:rgb(103, 29, 19); --accent-bunna-color:rgb(109, 15, 6); --success-bunna-color:
+                #2d7d32; --danger-bunna-color:rgb(108, 10, 10); --light-bunna-color: #fafafa; --dark-bunna-color:
+                #2c1810; --border-bunna-color: #d7ccc8; --warning-bunna-color:rgba(92, 16, 4, 0.95); --coffee-light:
+                #fef7f6; --coffee-medium: #efebe9; --coffee-dark: #511a10; --text-primary: #2c1810; --text-secondary:
+                #5d4037; --background-light: #fef7f6; --background-medium: #efebe9; --shadow-light: rgba(81, 26, 16,
+                0.1); --shadow-medium: rgba(81, 26, 16, 0.2); --shadow-dark: rgba(81, 26, 16, 0.3); } body { background:
+                linear-gradient(135deg, var(--background-light), var(--background-medium)); font-family: 'Segoe UI',
+                Tahoma, Geneva, Verdana, sans-serif; color: var(--text-primary); line-height: 1.6; } .custom-bunna-btn {
+                background: linear-gradient(135deg, var(--primary-bunna-color), var(--secondary-bunna-color)); color:
+                white; border: none; padding: 14px 28px; border-radius: 12px; transition: all 0.4s cubic-bezier(0.4, 0,
+                0.2, 1); font-weight: 600; font-size: 1rem; text-decoration: none; display: inline-block; box-shadow: 0
+                6px 15px var(--shadow-medium); position: relative; overflow: hidden; } .custom-bunna-btn::before {
+                content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background:
+                linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); transition: left 0.5s; }
+                .custom-bunna-btn:hover::before { left: 100%; } .custom-bunna-btn:hover { background:
+                linear-gradient(135deg, var(--secondary-bunna-color), var(--primary-bunna-color)); transform:
+                translateY(-3px); box-shadow: 0 8px 20px var(--shadow-dark); color: white; text-decoration: none; }
+                .custom-bunna-btn:focus { outline: none; box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.3); }
+                .custom-bunna-btn.btn-sm { padding: 8px 16px; font-size: 0.875rem; } .custom-bunna-btn.btn-danger {
+                background: linear-gradient(135deg, var(--danger-bunna-color), #B22222); }
+                .custom-bunna-btn.btn-danger:hover { background: linear-gradient(135deg, #B22222,
+                var(--danger-bunna-color)); } .custom-bunna-btn.btn-success { background: linear-gradient(135deg,
+                var(--success-bunna-color), #32CD32); } .custom-bunna-btn.btn-success:hover { background:
+                linear-gradient(135deg, #32CD32, var(--success-bunna-color)); } .custom-bunna-btn.btn-secondary {
+                background: linear-gradient(135deg, #6B7280, #4B5563); } .custom-bunna-btn.btn-secondary:hover {
+                background: linear-gradient(135deg, #4B5563, #6B7280); } /* Sidebar Styling */ .sidebar { position:
+                fixed; left: 0; top: 0; height: 100vh; width: 280px; background: linear-gradient(180deg,
+                var(--primary-bunna-color), var(--secondary-bunna-color)); color: white; z-index: 1000; transition:
+                transform 0.4s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 6px 0 20px var(--shadow-dark); overflow:
+                hidden; margin: 0; padding: 0; } .sidebar::before { content: ''; position: absolute; top: 0; left: 0;
+                right: 0; bottom: 0; background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.05) 50%,
+                transparent 70%); animation: shimmer 5s infinite; pointer-events: none; z-index: 1; } .sidebar.collapsed
+                { transform: translateX(-280px); } .sidebar-header { padding: 20px; border-bottom: 1px solid rgba(255,
+                255, 255, 0.1); text-align: center; background: white; color: var(--primary-bunna-color); position:
+                relative; z-index: 5; } .close-sidebar-btn { position: absolute; top: 10px; right: 10px; background:
+                var(--danger-bunna-color); border: none; color: white; width: 35px; height: 28px; border-radius: 4px;
+                cursor: pointer; font-size: 14px; font-weight: bold; display: flex; align-items: center;
+                justify-content: center; transition: all 0.3s ease; z-index: 1002; } .close-sidebar-btn:hover {
+                background:rgba(85, 66, 66, 0.95); box-shadow: 0 6px 20px var(--shadow-medium); border-color:
+                var(--secondary-bunna-color); transform: translateX(1.5px) } .sidebar-header h4 { margin: 0; color:
+                var(--primary-bunna-color); font-weight: 700; font-size: 1.2rem; } .bunna-logo { width: 50px; height:
+                50px; margin-right: 10px; vertical-align: middle; } .company-motto { font-size: 0.8rem; color:
+                var(--accent-bunna-color); font-style: italic; margin-top: 5px; font-weight: 500; } .sidebar-nav {
+                padding: 20px 0; position: relative; z-index: 5; } .sidebar-nav-item { display: block; padding: 12px
+                20px; color: rgba(255, 255, 255, 0.9); text-decoration: none; transition: all 0.3s ease; border-left:
+                3px solid transparent; cursor: pointer; position: relative; z-index: 10; } .sidebar-nav-item:hover {
+                background-color: rgba(255, 255, 255, 0.1); color: white; border-left-color: var(--accent-bunna-color);
+                text-decoration: none; transform: translateX(5px); } .sidebar-nav-item.active { background-color:
+                rgba(255, 255, 255, 0.15); color: white; border-left-color: var(--accent-bunna-color); }
+                .sidebar-nav-item:visited { color: rgba(255, 255, 255, 0.9); } .sidebar-nav-item:active {
+                background-color: rgba(255, 255, 255, 0.2); } .sidebar-toggle { position: fixed; left: 20px; top: 20px;
+                z-index: 1001; background: var(--primary-bunna-color); color: white; border: none; padding: 10px;
+                border-radius: 5px; cursor: pointer; transition: all 0.3s ease; display: block; } .sidebar-toggle.hidden
+                { display: none; } .sidebar-toggle:hover { background: var(--secondary-bunna-color); } /* Main Content
+                */ .main-content { margin-left: 280px; transition: margin-left 0.3s ease; padding: 20px; min-height:
+                100vh; box-sizing: border-box; position: relative; top: 0; } .main-content.expanded { margin-left: 0; }
+                /* Dashboard Cards */ .dashboard-card { background: white; border-radius: 16px; padding: 30px;
+                margin-bottom: 25px; box-shadow: 0 6px 15px var(--shadow-light); border: 1px solid
+                var(--border-bunna-color); transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); } .dashboard-card:hover {
+                transform: translateY(-2px); box-shadow: 0 8px 25px var(--shadow-medium); } .exam-list-item {
+                background: white; border: 1px solid var(--border-bunna-color); border-radius: 12px; padding: 20px;
+                margin-bottom: 15px; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 4px 10px
+                var(--shadow-light); } .exam-list-item:hover { box-shadow: 0 6px 20px var(--shadow-medium); transform:
+                translateY(-3px); border-color: var(--secondary-bunna-color); } .welcome-header { background:
+                linear-gradient(135deg, var(--primary-bunna-color), var(--secondary-bunna-color)); color: white;
+                padding: 50px 30px; border-radius: 20px; margin-bottom: 30px; text-align: center; box-shadow: 0 12px
+                30px var(--shadow-medium); position: relative; overflow: hidden; } .welcome-header::before { content:
+                ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(45deg,
+                transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%); animation: shimmer 4s infinite; }
+                .welcome-header h2 { margin: 0; font-size: 2.5rem; font-weight: 700; }                 .welcome-header p { margin: 10px
+                0 0 0; font-size: 1.1rem; opacity: 0.9; } /* Score View Styling */ .score-section { display: none !important; }
+                .score-section.active { display: block !important; } .stats-grid { display: grid; grid-template-columns: repeat(auto-fit,
+                minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px; } .stat-card { background: white; border-radius: 12px;
+                padding: 20px; text-align: center; box-shadow: 0 4px 12px var(--shadow-light); border: 1px solid
+                var(--border-bunna-color); } .stat-number { font-size: 2rem; font-weight: 700; color: var(--primary-bunna-color);
+                margin-bottom: 5px; } .stat-label { color: var(--text-secondary); font-size: 0.9rem; } .chart-container {
+                background: white; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 12px
+                var(--shadow-light); border: 1px solid var(--border-bunna-color); } .exam-result-item { background: white;
+                border: 1px solid var(--border-bunna-color); border-radius: 12px; padding: 20px; margin-bottom: 15px;
+                transition: all 0.3s ease; } .exam-result-item:hover { box-shadow: 0 6px 20px var(--shadow-medium);
+                transform: translateY(-2px); } .result-status { display: inline-block; padding: 4px 12px; border-radius: 20px;
+                font-size: 0.8rem; font-weight: 600; } .status-graded { background: var(--success-bunna-color); color: white; }
+                .status-pending { background: var(--warning-bunna-color); color: white; } .progress-ring { width: 60px;
+                height: 60px; margin: 0 auto; } .progress-ring circle { fill: none; stroke-width: 4; } .progress-ring
+                .bg { stroke: var(--border-bunna-color); } .progress-ring .progress { stroke: var(--success-bunna-color);
+                stroke-linecap: round; transition: stroke-dasharray 0.3s ease; } .progress-ring .progress.warning {
+                stroke: var(--warning-bunna-color); } .progress-ring .progress.danger {                 stroke: var(--danger-bunna-color); }
+            </style>
+            <!--  Sidebar Toggle Button  -->
+            <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()">
+                <i class="fa fa-bars"/>
+            </button>
+            <!--  Sidebar  -->
+            <div class="sidebar" id="sidebar">
+                <div class="sidebar-header">
+                    <button class="close-sidebar-btn" onclick="closeSidebar()">
+                        <i class="fa fa-times"/>
+                    </button>
+                    <img src="/Exam_Management/static/description/icon.png" alt="Bunna Bank Logo" class="bunna-logo"/>
+                    <h4>Bunna Bank Exam</h4>
+                    <div class="company-motto">
+                        ቡና ባንክ Bunna Bank
+                        <br/>
+                        Bank of the Visionaries!
+                    </div>
+                </div>
+                <nav class="sidebar-nav">
+
+                    <t t-if="is_candidate">
+                        <a href="#" class="sidebar-nav-item active" onclick="showDashboard()">
+                            <i class="fa fa-home"/>
+                            Dashboard
+                        </a>
+                        <a href="#" class="sidebar-nav-item" onclick="showScores()">
+                            <i class="fa fa-trophy"/>
+                            My Scores
+                        </a>
+                    </t>
+                    <hr style="border-color: rgba(255,255,255,0.2); margin: 20px;"/>
+                    <a href="/exam/logout" class="sidebar-nav-item">
+                        <i class="fa fa-sign-out-alt"/>
+                        Logout
+                    </a>
+                </nav>
+            </div>
+            <!--  Main Content  -->
+            <div class="main-content" id="mainContent">
+                <div class="container-fluid py-4">
+                    <!-- Dashboard Section -->
+                    <div id="dashboardSection">
+                    <div class="welcome-header">
+                        <h2>
+                            Hello
+                            <t t-esc="user.name"/>
+                        </h2>
+                        <p>Welcome to the Professional Bunna Bank Exam System</p>
+                    </div>
+                    <div class="row">
+                        <t t-if="is_candidate">
+                            <div class="col-12">
+                                <div class="dashboard-card">
+                                    <h4>
+                                        <i class="fa fa-graduation-cap"/>
+                                        My Scheduled Exams
+                                    </h4>
+                                    <t t-if="assigned_exams">
+                                        <div class="mt-3">
+                                            <t t-foreach="assigned_exams" t-as="exam">
+                                                <div class="exam-list-item d-flex justify-content-between align-items-center">
+                                                    <div>
+                                                        <h5 class="mb-1">
+                                                            <i class="fa fa-file-alt"/>
+                                                            <t t-esc="exam.name"/>
+                                                        </h5>
+                                                        <p class="mb-0 text-muted">
+                                                            <i class="fa fa-clock"/>
+                                                            Scheduled:
+                                                            <t t-esc="exam.scheduled_datetime.strftime('%Y-%m-%d %H:%M') if exam.scheduled_datetime else 'Not set'"/>
+                                                        </p>
+                                                        <small class="text-muted">
+                                                            <i class="fa fa-question-circle"/>
+                                                            <t t-esc="len(exam.question_ids)"/>
+                                                            questions |
+                                                            <i class="fa fa-clock"/>
+                                                            <t t-esc="exam.duration_minutes"/>
+                                                            minutes
+                                                        </small>
+                                                    </div>
+                                                    <a t-attf-href="/my/exams/{{ exam.id }}/start"
+                                                       t-att-class="btn_style + ' btn-sm'">
+                                                        <i class="fa fa-play"/>
+                                                        Take Exam
+                                                    </a>
+                                                </div>
+                                            </t>
+                                        </div>
+                                    </t>
+                                    <t t-else="">
+                                        <div class="alert alert-info mt-3">
+                                            <i class="fa fa-info-circle"/>
+                                            No exams have been assigned to you yet.
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                        </t>
+
+                        </div>
+                    </div>
+
+                    <!-- Score Section -->
+                    <div id="scoreSection" class="score-section">
+                        <div class="welcome-header">
+                            <h2>
+                                <i class="fa fa-trophy"/>
+                                My Exam Results
+                            </h2>
+                            <p>Track your performance across all exams</p>
+                        </div>
+                        
+                        <!-- Statistics Cards -->
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-number">
+                                    <t t-esc="total_exams"/>
+                                </div>
+                                <div class="stat-label">Total Exams</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number">
+                                    <t t-esc="graded_exams"/>
+                                </div>
+                                <div class="stat-label">Graded Exams</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number">
+                                    <t t-esc="pending_exams"/>
+                                </div>
+                                <div class="stat-label">Pending Exams</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number">
+                                    <t t-esc="average_score"/>%
+                                </div>
+                                <div class="stat-label">Average Score</div>
+                            </div>
+                        </div>
+
+                        <!-- Progress Chart -->
+                        <div class="chart-container">
+                            <h4>
+                                <i class="fa fa-chart-pie"/>
+                                Exam Progress Overview
+                                    </h4>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <canvas id="progressChart" width="200" height="200"></canvas>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mt-3">
+                                        <div class="d-flex align-items-center mb-2">
+                                            <div style="width: 20px; height: 20px; background: var(--success-bunna-color); border-radius: 50%; margin-right: 10px;"></div>
+                                            <span>Graded (<t t-esc="graded_exams"/>)</span>
+                                        </div>
+                                        <div class="d-flex align-items-center mb-2">
+                                            <div style="width: 20px; height: 20px; background: var(--warning-bunna-color); border-radius: 50%; margin-right: 10px;"></div>
+                                            <span>Pending (<t t-esc="pending_exams"/>)</span>
+                                        </div>
+                                        </div>
+                                    </div>
+                                </div>
+                        </div>
+
+                        <!-- Exam Results List -->
+                        <div class="chart-container">
+                            <h4>
+                                <i class="fa fa-list"/>
+                                All Exam Results
+                            </h4>
+                            <t t-if="exam_data">
+                                <t t-foreach="exam_data" t-as="exam">
+                                    <div class="exam-result-item">
+                                        <div class="row align-items-center">
+                                            <div class="col-md-6">
+                                                <h5 class="mb-1">
+                                                    <i class="fa fa-file-alt"/>
+                                                    <t t-esc="exam['exam_name']"/>
+                                                </h5>
+                                                <p class="mb-0 text-muted">
+                                                    <i class="fa fa-calendar"/>
+                                                    Submitted: <t t-esc="exam['submission_date']"/>
+                                                </p>
+                                                <span t-attf-class="result-status status-{{ exam['status'] }}">
+                                                    <t t-esc="exam['status'].title()"/>
+                                                </span>
+                                            </div>
+                                            <div class="col-md-3 text-center">
+                                                <t t-if="exam['status'] == 'graded'">
+                                                    <div class="progress-ring">
+                                                        <svg width="60" height="60">
+                                                            <circle class="bg" cx="30" cy="30" r="25"></circle>
+                                                            <circle t-attf-class="progress {{ 'warning' if exam['percentage'] &lt; 70 else 'danger' if exam['percentage'] &lt; 50 else '' }}" 
+                                                                    cx="30" cy="30" r="25" 
+                                                                    t-attf-stroke-dasharray="{{ exam['percentage'] * 1.57 }}, 157"></circle>
+                                                        </svg>
+                                                    </div>
+                                                    <div class="mt-2">
+                                                        <strong><t t-esc="exam['score']"/>/<t t-esc="exam['total_possible']"/></strong>
+                                                        <br/>
+                                                        <small><t t-esc="round(exam['percentage'], 1)"/>%</small>
+                                                    </div>
+                                                </t>
+                                                <t t-else="">
+                                                    <div class="text-muted">
+                                                        <i class="fa fa-clock fa-2x"></i>
+                                                        <br/>
+                                                        <small>Pending</small>
+                                                    </div>
+                                                </t>
+                                            </div>
+                                            <div class="col-md-3 text-center">
+                                                <t t-if="exam['status'] == 'graded'">
+                                                    <span t-attf-class="badge {{ 'badge-success' if exam['passed'] else 'badge-danger' }}">
+                                                        <t t-esc="'Passed' if exam['passed'] else 'Failed'"/>
+                                                    </span>
+                                                </t>
+                                                <t t-else="">
+                                                    <span class="badge badge-warning">Pending</span>
+                                                </t>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </t>
+                            </t>
+                            <t t-else="">
+                                <div class="alert alert-info">
+                                    <i class="fa fa-info-circle"/>
+                                    No exam submissions found.
+                            </div>
+                        </t>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <script type="text/javascript">
+                <![CDATA[
+                function toggleSidebar() {
+                    const sidebar = document.getElementById('sidebar');
+                    const mainContent = document.getElementById('mainContent');
+                    const sidebarToggle = document.getElementById('sidebarToggle');
+                    
+                    sidebar.classList.toggle('collapsed');
+                    mainContent.classList.toggle('expanded');
+                    
+                    // Hide hamburger menu when sidebar is visible
+                    if (sidebar.classList.contains('collapsed')) {
+                        sidebarToggle.classList.remove('hidden');
+                    } else {
+                        sidebarToggle.classList.add('hidden');
+                    }
+                }
+                
+                function closeSidebar() {
+                    const sidebar = document.getElementById('sidebar');
+                    const mainContent = document.getElementById('mainContent');
+                    const sidebarToggle = document.getElementById('sidebarToggle');
+                    
+                    sidebar.classList.add('collapsed');
+                    mainContent.classList.add('expanded');
+                    sidebarToggle.classList.remove('hidden');
+                }
+                
+                function showDashboard() {
+                    console.log('showDashboard function called');
+                    const dashboardSection = document.getElementById('dashboardSection');
+                    const scoreSection = document.getElementById('scoreSection');
+                    
+                    if (dashboardSection && scoreSection) {
+                        dashboardSection.style.display = 'block';
+                        scoreSection.classList.remove('active');
+                        
+                        // Update sidebar active state
+                        document.querySelectorAll('.sidebar-nav-item').forEach(item => {
+                            item.classList.remove('active');
+                        });
+                        event.target.classList.add('active');
+                    } else {
+                        console.error('Dashboard or score section not found');
+                    }
+                }
+                
+                function showScores() {
+                    console.log('showScores function called');
+                    const dashboardSection = document.getElementById('dashboardSection');
+                    const scoreSection = document.getElementById('scoreSection');
+                    
+                    if (dashboardSection && scoreSection) {
+                        dashboardSection.style.display = 'none';
+                        scoreSection.classList.add('active');
+                        
+                        // Update sidebar active state
+                        document.querySelectorAll('.sidebar-nav-item').forEach(item => {
+                            item.classList.remove('active');
+                        });
+                        event.target.classList.add('active');
+                        
+                        // Initialize chart if not already done
+                        if (!window.chartInitialized) {
+                            initializeChart();
+                            window.chartInitialized = true;
+                        }
+                    } else {
+                        console.error('Dashboard or score section not found');
+                    }
+                }
+                
+                function initializeChart() {
+                    const ctx = document.getElementById('progressChart').getContext('2d');
+                    const gradedExams = ]]><t t-esc="graded_exams"/><![CDATA[;
+                    const pendingExams = ]]><t t-esc="pending_exams"/><![CDATA[;
+                    
+                    new Chart(ctx, {
+                        type: 'doughnut',
+                        data: {
+                            labels: ['Graded', 'Pending'],
+                            datasets: [{
+                                data: [gradedExams, pendingExams],
+                                backgroundColor: ['#2d7d32', '#f57c00'],
+                                borderWidth: 0
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: {
+                                    display: false
+                                }
+                            }
+                        }
+                    });
+                }
+                
+                // Auto-hide sidebar on mobile
+                if (window.innerWidth < 768) {
+                    document.getElementById('sidebar').classList.add('collapsed');
+                    document.getElementById('mainContent').classList.add('expanded');
+                    document.getElementById('sidebarToggle').classList.remove('hidden');
+                }
+                
+                // Initialize sidebar state
+                document.addEventListener('DOMContentLoaded', function() {
+                    const sidebar = document.getElementById('sidebar');
+                    const sidebarToggle = document.getElementById('sidebarToggle');
+                    
+                    // Hide hamburger menu initially since sidebar is visible
+                    if (!sidebar.classList.contains('collapsed')) {
+                        sidebarToggle.classList.add('hidden');
+                    }
+                });
+                ]]>
+            </script>
+            <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        </t>
+    </template>
+</odoo>
